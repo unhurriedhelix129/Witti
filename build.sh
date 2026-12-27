@@ -18,5 +18,15 @@ clang -Wall -fobjc-arc tests/screenshot.m -framework Cocoa -framework Carbon -o 
 build/screenshotTest
 cp resources/Info.plist build/Witti.app/Contents/
 clang -Wall -O2 -fobjc-arc -mmacosx-version-min=13.0 src/main.m src/autoquit/AutoQuit.m src/windows/WindowTiles.m src/screenshot/Screenshot.m -framework Carbon -framework QuartzCore -framework Cocoa -framework ApplicationServices -framework ServiceManagement -o build/Witti.app/Contents/MacOS/Witti
-codesign --force --sign - build/Witti.app
+# Keep the same signing identity across local updates. CI uses ad hoc signing.
+identity_file="$HOME/Library/Application Support/Witti/signing-identity"
+identity=-
+if [ -f "$identity_file" ]; then
+    identity=$(cat "$identity_file")
+    if ! printf '%s' "$identity" | grep -Eq '^[[:xdigit:]]{40}$' || [ "${#identity}" -ne 40 ]; then
+        echo "Invalid signing identity in $identity_file" >&2
+        exit 1
+    fi
+fi
+codesign --force --sign "$identity" build/Witti.app
 codesign --verify --strict build/Witti.app
