@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-label="Witti">
-<linearGradient id="purple2" x2="1" y2="1"><stop stop-color="#7265B2"/><stop offset="1" stop-color="#302352"/></linearGradient>
-<rect width="128" height="128" rx="29" fill="url(#purple2)"/>
-<path fill="#D0C6FF" d="M12 29H31L44 81L55 37H72L91 106H74L63 68L53 106H34Z"/>
-<path fill="white" d="M74 106L92 46L109 51L92.5 106Z M94 39L99 22L116 27L111 44Z"/>
+<linearGradient id="purple" x2="1" y2="1">
+<stop stop-color="#7265B2"/>
+<stop offset="1" stop-color="#302352"/>
+</linearGradient>
+<rect width="128" height="128" rx="29" fill="url(#purple)"/>
+<path fill="#D0C6FF" d="M31 69L52 28L83 15L103 26L91 43L88 30L75 33L94 61L77 77L62 65L48 80Z"/>
+<path fill="white" d="M11 86L29 76L49 90L63 75L78 87L96 68L117 71C106 98 37 115 11 86Z M31 69L52 28L83 15L64 36L48 80Z"/>
 </svg>
