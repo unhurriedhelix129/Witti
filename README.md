@@ -1,93 +1,109 @@
 <p align="center">
-  <img src="docs/icon.svg" width="128" height="128" alt="つばとの隙間にWが浮かぶ魔女帽子のアイコン">
+  <img src="docs/icon.svg" width="128" height="128" alt="Witch's hat icon with a W floating in the gap above the brim">
 </p>
 
 # Witti
 
-macOS 13以降向けのメニューバーアプリです。3本指タップでのミドルクリック、最後のウインドウを閉じたときの自動終了、画面分割、ディスプレイ間の移動、スクリーンショットをまとめて使えます。
+**English** · [日本語](README.ja.md)
 
-## 操作
+Witti is a menu bar app for macOS 13 and later. It brings together a middle click with a three-finger tap, automatic app quitting when the last window closes, window tiling, moving windows between displays, and screenshots.
 
-- メニューバーの魔女帽子のアイコンで3本指タップと自動終了を個別に切り替えられます。
-- 「自動終了しないアプリ」で起動中のアプリにチェックを付けると除外します。チェックを外すと元に戻ります。設定は再起動後も残ります。
-- FinderとWitti自身は常に自動終了の対象外です。Dockに表示されない常駐用アプリも対象外です。
-- ⌘Qは各アプリの標準操作です。除外したアプリも手動で終了できます。
-- 赤い閉じるボタンや⌘Wなどで最後の通常ウインドウがなくなると、約0.65秒後に通常終了を要求します。保存確認や終了のキャンセルは各アプリが処理します。強制終了は行いません。
-- ウインドウが残る場合や、非表示のアプリ、ウインドウ一覧を取得できない場合は自動終了しません。独自のウインドウを使うアプリや、閉じる操作で非表示になるアプリでは自動終了できない場合があります。
-- 自動終了がバックグラウンドの処理を中断することがあります。通知、音楽再生、録画、同期などを続けたいアプリは除外してください。
+<a name="操作"></a>
 
-## スクリーンショット
+## Controls
 
-**⌃⌥S（Control + Option + S）** でポインタの近くに撮影メニューが開きます。キーを離してから項目を選びます。
+- Use the witch's hat icon in the menu bar to toggle three-finger taps and automatic quitting independently.
+- Under **Apps not to quit automatically** (「自動終了しないアプリ」), check running apps to exclude them. Uncheck an app to include it again. Your settings persist after restarting.
+- Finder and Witti itself are always excluded from automatic quitting, as are background apps that do not appear in the Dock.
+- ⌘Q works as usual in each app. You can still quit excluded apps manually.
+- When the last regular window closes, for example by clicking the red close button or pressing ⌘W, Witti requests a normal quit about 0.65 seconds later. Each app handles save prompts and canceled quit requests itself. Witti never force-quits apps.
+- Witti does not quit an app automatically if windows remain open, the app is hidden, or its window list cannot be obtained. Apps that use custom windows or hide rather than close their windows may not quit automatically.
+- Automatic quitting may interrupt background work. Exclude apps that should continue handling notifications, playing music, recording, syncing, or performing other background tasks.
 
-- **範囲選択** では撮りたい部分をドラッグします。
-- **画面全体** ではメニューを開いたときにポインタがあったディスプレイを1台撮影します。
+<a name="スクリーンショット"></a>
 
-画像はクリップボードに入り、⌘V で貼り付けられます。ファイルには保存しません。Esc でキャンセルできます。初回はシステム設定の「プライバシーとセキュリティ」で Witti に画面収録を許可し、macOSから求められた場合は再起動してください。
+## Screenshots
 
-⌘⇧S は「別名で保存」などにそのまま使えます。魔女帽子のアイコン →「スクリーンショット」→「⌃⌥S で開く」をオフにすると元のキー操作が使えます。オフの間も同じメニューの「撮影方法を選ぶ…」から撮影できます。
+Press **⌃⌥S (Control + Option + S)** to open the capture menu near the pointer. Release the keys before selecting an option.
 
-## フォルダ構成
+- **Select region** (「範囲選択」): drag over the area to capture.
+- **Full screen** (「画面全体」): capture the display that contained the pointer when you opened the menu.
 
-| パス | 内容 |
+The image is copied to the clipboard and can be pasted with ⌘V. It is not saved to a file. Press Esc to cancel. Before using this feature for the first time, grant Witti screen recording permission in **System Settings → Privacy & Security** and restart if macOS asks you to.
+
+⌘⇧S remains available for actions such as Save As. You can turn off Witti's capture shortcut through the witch's hat icon → **Screenshot** (「スクリーンショット」) → **Open with ⌃⌥S** (「⌃⌥S で開く」) to restore the key's previous behavior. The same menu still lets you capture via **Choose capture method…** (「撮影方法を選ぶ…」).
+
+<a name="フォルダ構成"></a>
+
+## Project structure
+
+| Path | Contents |
 | --- | --- |
-| `src/main.m` | アプリの起動、メニューバー、各機能の初期化 |
-| `src/trackpad/` | 3本指タップの判定 |
-| `src/autoquit/` | ウインドウの監視と自動終了 |
-| `src/windows/` | 画面分割、ディスプレイ間の移動、配置計算 |
-| `src/screenshot/` | スクリーンショットとクリップボードへのコピー |
-| `resources/` | アプリの設定ファイル（Info.plist） |
-| `tools/` | アイコン生成ツール |
-| `tests/` | 自動テストと動作確認用のアプリ |
-| `docs/` | READMEとアプリアイコンで共用する画像 |
-| `build/` | ビルド時に生成されるアプリやテスト実行ファイル（Git管理外） |
+| `src/main.m` | App startup, menu bar, and feature initialization |
+| `src/trackpad/` | Three-finger tap detection |
+| `src/autoquit/` | Window monitoring and automatic quitting |
+| `src/windows/` | Window tiling, moving between displays, and layout calculations |
+| `src/screenshot/` | Screenshots and copying to the clipboard |
+| `resources/` | App configuration (Info.plist) |
+| `tools/` | Icon generation tools |
+| `tests/` | Automated tests and test apps |
+| `docs/` | Images shared by the README and app icon |
+| `build/` | Generated app and test executables (not tracked in Git) |
 
-## ビルド
+<a name="ビルド"></a>
 
-Xcode Command Line ToolsをインストールしたMacで、次のコマンドを実行します。
+## Build
+
+On a Mac with Xcode Command Line Tools installed, run:
 
 ```sh
-git clone https://github.com/tomy5/Witti.git
+git clone https://github.com/unhurriedhelix129/Witti.git
 cd Witti
 sh build.sh
 ```
 
-生成された `build/Witti.app` を Finder で `~/Applications` に移して起動してください。初回起動時にログイン項目に登録します。メニューバーの魔女帽子のアイコンで「ログイン時に起動」をオフにできます。
+Move the generated `build/Witti.app` to `~/Applications` using Finder, then open it. Witti registers itself as a login item on its first launch. To disable this, turn off **Launch at login** (「ログイン時に起動」) in the witch's hat menu.
 
-「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」でWittiを許可してください。標準の仮署名では更新後に再許可が必要になることがあります。タップ検出には非公開のMultitouchSupportを利用しており、macOSの変更で動作しなくなる可能性があります。
+Grant Witti permission under **System Settings → Privacy & Security → Accessibility**. If you use the default ad-hoc signature, macOS may require you to grant permission again after an update. Tap detection uses the private MultitouchSupport framework and may stop working after future macOS changes.
 
-更新時も同じ証明書を使うには、キーチェーンにあるコード署名用証明書のSHA-1フィンガープリント（40桁の16進数）を `~/Library/Application Support/Witti/signing-identity` に1行で保存してから `sh build.sh` を実行します。設定した証明書で署名できない場合はビルドが停止します。署名の切り替え時は、アクセシビリティなどの許可を再設定してください。
+To use the same certificate when updating, save the SHA-1 fingerprint (40 hexadecimal digits) of a code signing certificate in your Keychain on a single line in `~/Library/Application Support/Witti/signing-identity`, then run `sh build.sh`. The build stops if it cannot sign with the specified certificate. If you change the signing identity, reconfigure permissions such as Accessibility.
 
-## テスト
+<a name="テスト"></a>
 
-ビルド時にタップ判定、自動終了の除外判定、画面配置、メニュー、スクリーンショットの操作を検証します。`sh tests/run.sh` はテスト用アプリを起動し、2枚のウインドウの片方を最小化して、最後の1枚を閉じたときだけ終了するかを検証します。テスト実行元にアクセシビリティ権限が必要です。単独検証時は別の自動終了ツールを停止してください。`sh tests/run.sh --installed` は実行中のWittiによる終了を検証します。
+## Tests
 
-## 画面分割
+The build tests tap detection, automatic quitting exclusions, window layout, menus, and screenshot operations. `sh tests/run.sh` launches a test app, minimizes one of its two windows, and checks that the app quits only after the last remaining window closes. The process running the tests needs Accessibility permission. Stop other automatic quitting utilities when running the tests in isolation. `sh tests/run.sh --installed` checks quitting with the running instance of Witti.
 
-魔女帽子のアイコンの「画面分割」から手前のウインドウを配置できます。メニューでドラッグとショートカットを個別に無効化できます。
+<a name="画面分割"></a>
 
-| Control + Option と一緒に押すキー | 配置 |
+## Window tiling
+
+Use **Window tiling** (「画面分割」) in the witch's hat menu to arrange the frontmost window. Dragging and keyboard shortcuts can be disabled independently in this menu.
+
+| Key to press with Control + Option | Layout |
 | --- | --- |
-| ← → ↑ ↓ | 左・右・上・下半分 |
-| U / I | 左上 / 右上 |
-| J / K | 左下 / 右下 |
-| Return | メニューバーとDockを除いて最大化 |
-| Delete（⌫） | 最初に配置する前の位置・サイズに復元 |
+| ← → ↑ ↓ | Left, right, top, or bottom half |
+| U / I | Top left / top right |
+| J / K | Bottom left / bottom right |
+| Return | Maximize within the area excluding the menu bar and Dock |
+| Delete (⌫) | Restore the position and size from before the first tiling action |
 
-タイトルバーを画面端または四隅までドラッグし、プレビューが出たら離します。端から離すとキャンセルできます。複数ディスプレイではドラッグ先の画面、キー操作ではウインドウが最も広く重なる画面を使います。フルスクリーンやサイズ固定のウインドウは対象外です。アプリの最小サイズによっては指定領域より大きくなります。
+Drag a window by its title bar to an edge or corner of the screen, then release it when a preview appears. Move away from the edge to cancel. With multiple displays, dragging uses the destination display; keyboard shortcuts use the display that contains the largest portion of the window. Full-screen windows and fixed-size windows are excluded. An app's minimum window size may cause it to exceed the requested area.
 
-`clang -Wall -fobjc-arc -framework Cocoa -framework Carbon tests/TileFixture.m -o build/tileFixture && build/tileFixture` で、起動中のWittiの配置ショートカットをテストできます。実行元にアクセシビリティ権限が必要です。テスト中は一時的に専用ウインドウが前面になります。
+`clang -Wall -fobjc-arc -framework Cocoa -framework Carbon tests/TileFixture.m -o build/tileFixture && build/tileFixture` tests the window arrangement shortcuts in the running instance of Witti. The process running the test needs Accessibility permission. A dedicated test window is temporarily brought to the front during the test.
 
-Mooveの枠なしプレーヤーでも画面分割・ディスプレイ移動が使えます。動画の同時表示数によっては、最小サイズの制約で画面の半分や4分の1に収まらない場合があります。
+Window tiling and moving between displays also work with Moove's borderless player. Depending on how many videos are shown at once, minimum-size constraints may prevent the player from fitting in half or a quarter of the screen.
 
-### ディスプレイ間の移動
+<a name="ディスプレイ間の移動"></a>
 
-右端にあるウインドウで Control + Option + → を押すと、右隣の画面の左半分へ移動します。左端で Control + Option + ← を押すと逆方向に移動します。上下に並べた2画面ではどちらの端からでももう一方の画面へ移動します。四隅からは上下の位置を保ったまま移動します。全幅のウインドウは最初の操作で現在の画面の半分に配置します。メニューやドラッグによる配置では、この繰り返し操作は適用されません。
+### Moving between displays
 
-Control + Option + Shift + 矢印で、手前のウインドウを矢印方向にある別の画面へ移します。上下配置では ↑ と ↓、左右配置では ← と → を使います。指定方向に画面がなければ移動しません。魔女帽子のアイコン →「画面分割」→「ディスプレイへ移動」の画面名でも選べます。
+Press Control + Option + → with a window at the right edge to move it to the left half of the display on the right. Press Control + Option + ← at the left edge to move in the opposite direction. With two vertically stacked displays, a window at either edge can move to the other display. Corner-tiled windows retain their vertical position when moving. A full-width window is placed in half of its current display on the first action. This repeated shortcut behavior does not apply when arranging windows through the menu or by dragging.
 
-半分・4分割・最大化の配置は移動先の作業領域に合わせて再計算します。通常のウインドウは可能な限り元の大きさと相対位置を保ちます。Control + Option + Delete（⌫）で最初の配置操作前の位置とサイズに戻せます。
+Press Control + Option + Shift + an arrow key to move the frontmost window to another display in that direction. Use ↑ and ↓ for vertically arranged displays and ← and → for horizontally arranged displays. If there is no display in the specified direction, the window does not move. You can also select a display by its name via the witch's hat icon → **Window tiling** (「画面分割」) → **Move to display** (「ディスプレイへ移動」).
 
-2画面での往復テストは、上のテスト実行ファイルをビルドした後に `build/tileFixture --displays` で実行します。
+Half-screen, quarter-screen, and maximized layouts are recalculated for the destination display's usable area. Regular windows retain their original size and relative position as closely as possible. Press Control + Option + Delete (⌫) to restore the original position and size from before the first arrangement.
 
-2画面での左右端からの移動は `build/tileFixture --edges` で検証できます。
+To test moving back and forth between two displays, build the test executable above and run `build/tileFixture --displays`.
+
+Use `build/tileFixture --edges` to test moving between two displays from their left and right edges.
