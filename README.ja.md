@@ -49,7 +49,7 @@ macOS 13以降向けのメニューバーアプリです。3本指タップで�
 Xcode Command Line ToolsをインストールしたMacで、次のコマンドを実行します。
 
 ```sh
-git clone https://github.com/unhurriedhelix129/Witti.git
+git clone https://github.com/tomiz129/Witti.git
 cd Witti
 sh build.sh
 ```

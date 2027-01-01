@@ -57,7 +57,7 @@ The image is copied to the clipboard and can be pasted with ⌘V. It is not save
 On a Mac with Xcode Command Line Tools installed, run:
 
 ```sh
-git clone https://github.com/unhurriedhelix129/Witti.git
+git clone https://github.com/tomiz129/Witti.git
 cd Witti
 sh build.sh
 ```
